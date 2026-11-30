@@ -1525,3 +1525,4 @@ body.lb-lock { overflow: hidden; }
 }
 .project-hero-media .viz-label { right: 14px; bottom: 14px; font-size: 0.68rem; }
 .project-media:not(.has-photo) .viz-label { visibility: hidden; }
+.project-detail-main ul + p { margin-top: 14px; }
