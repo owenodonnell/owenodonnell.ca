@@ -1526,3 +1526,47 @@ body.lb-lock { overflow: hidden; }
 .project-hero-media .viz-label { right: 14px; bottom: 14px; font-size: 0.68rem; }
 .project-media:not(.has-photo) .viz-label { visibility: hidden; }
 .project-detail-main ul + p { margin-top: 14px; }
+
+/* ===== In-progress status indicator ===== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px 5px 8px;
+  font: 500 0.66rem/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #17643a;
+  background: rgba(240, 250, 244, 0.94);
+  border: 1px solid #b9e2c9;
+  border-radius: 3px;
+}
+.status-led {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22b35e;
+  box-shadow: 0 0 0 2px rgba(34, 179, 94, 0.16), 0 0 5px rgba(34, 179, 94, 0.55);
+  animation: led-pulse 2.6s ease-in-out infinite;
+}
+@keyframes led-pulse {
+  0%, 100% { opacity: 1;    box-shadow: 0 0 0 2px rgba(34, 179, 94, 0.16), 0 0 6px rgba(34, 179, 94, 0.6); }
+  50%      { opacity: 0.55; box-shadow: 0 0 0 2px rgba(34, 179, 94, 0.06), 0 0 2px rgba(34, 179, 94, 0.2); }
+}
+.project-media .status-badge { position: absolute; z-index: 2; top: 12px; right: 12px; }
+.project-card.is-active {
+  border-color: #bfe3cd;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(34, 179, 94, 0.10), 0 0 18px rgba(34, 179, 94, 0.10);
+}
+.project-card.is-active:hover {
+  box-shadow: var(--shadow-hover), 0 0 0 1px rgba(34, 179, 94, 0.14), 0 0 22px rgba(34, 179, 94, 0.14);
+}
+.project-head h1 .status-badge {
+  vertical-align: middle;
+  margin-left: 8px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
