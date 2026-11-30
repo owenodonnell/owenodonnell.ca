@@ -371,7 +371,6 @@
     };
 
     const NS = "http://www.w3.org/2000/svg";
-    const STORAGE_KEY = "oo-intro-played";
     const FONT = '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
     const GRIP_DY = 40;    // wrist centre -> top of the gripped letter
     const APPROACH = 56;   // clearance above a letter before descending
@@ -395,11 +394,6 @@
       inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
       sine: (t) => -(Math.cos(Math.PI * t) - 1) / 2,
       out: (t) => 1 - (1 - t) * (1 - t),
-    };
-
-    const store = {
-      get() { try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; } },
-      set() { try { window.localStorage.setItem(STORAGE_KEY, "1"); } catch (e) { /* ignore */ } },
     };
 
     let L = null;          // current layout
@@ -828,7 +822,6 @@
       skipBtn.hidden = false;
       replayBtn.hidden = true;
       resetScene();
-      store.set();
 
       // Timing budget ≈ 4.5 s: pick (0.9 s), wrist show-off (0.5 s), place (0.8 s), lay down the rest (1.7 s), park.
       const O = letters[0];
@@ -935,8 +928,8 @@
       } catch (e) { /* fall back to system font */ }
 
       build(isNarrow());
-      const firstVisit = !store.get();
-      if (firstVisit && !location.hash && !reduceMotion) play();
+      // Play on every load; only deep links (#section) and reduced-motion users go straight to the page
+      if (!location.hash && !reduceMotion) play();
       else finish();
     })();
   })();
