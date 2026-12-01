@@ -1570,3 +1570,9 @@ body.lb-lock { overflow: hidden; }
   font-weight: 500;
   letter-spacing: 0.14em;
 }
+
+/* Ownership chips in project-stack tables */
+.own { display: inline-block; padding: 2px 7px; border-radius: 3px; font: 600 0.66rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.own-me { color: var(--accent); background: var(--accent-soft); }
+.own-team { color: var(--muted); background: var(--bg-alt); border: 1px solid var(--border); }
+.project-head .head-tags { margin: 16px 0 0; }
