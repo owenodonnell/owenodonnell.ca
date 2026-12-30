@@ -79,6 +79,7 @@
       <header class="project-head">
         <p class="eyebrow"><span class="part-no part-no-inline">ASSY-01</span><span class="badge">MSE 4499 Capstone · Team of 4</span><span class="date">Sept 2026 – Apr 2027</span></p>
         <h1>GeoCell – Below-Grade Battery Storage for Data Centres <span class="status-badge"><span class="status-led" aria-hidden="true"></span>In progress</span></h1>
+        <p class="notice" role="note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v5M10 6.2v.1"/></svg><span><strong>Ongoing student capstone project, MSE 4499, Western University (2026–27).</strong> This is preliminary design work for a course; numbers, estimates and decisions may change, and it is not a commercial product.</span></p>
         <p class="lede">Serviceable underground LFP battery storage for data-centre campuses that are short on both grid capacity and land. Sealed battery cartridges sit in radial branches off one central shaft, and a surface winch retrieves them without anyone going underground.</p>
         <ul class="tags head-tags" aria-label="Skills and tools"><li>SolidWorks</li><li>Thermal analysis</li><li>Python</li><li>AHP / Monte Carlo</li><li>FMEA</li><li>ESP32</li><li>Battery systems</li></ul>
       </header>
@@ -105,7 +106,7 @@
             <h2 id="h-problem">The problem</h2>
             <p>Data centres are one of the fastest-growing electricity loads anywhere. The IEA puts their global use at about <strong>415 TWh in 2024</strong> and projects roughly <strong>945 TWh by 2030</strong>. In Ireland they already account for <strong>22% of metered electricity</strong>, up from 5% in 2015.</p>
             <p>Regulators are responding. In December 2025, Ireland’s Commission for Regulation of Utilities (CRU) ruled that new data centres with 10 MVA or more of import capacity must supply dispatchable generation or storage, on site or nearby, to match that capacity. Storage is now a condition of connecting, so the real question for a dense campus becomes <em>where to put it</em>.</p>
-            <p>That is the land problem. Meeting the reference duty with two-hour Megapack-class enclosures takes 13 units, about 189 m² of boxes. Once access aisles, fire separation and transformer pads are added (the report assumes a factor of 3), a surface yard needs about <strong>566 m²</strong>. The reference campus can spare <strong>300 m² at most</strong>.</p>
+            <p>That is the land problem. Meeting the reference duty with two-hour containerized battery enclosures takes 13 units, about 189 m² of boxes. Once access aisles, fire separation and transformer pads are added (the report assumes a factor of 3), a surface yard needs about <strong>566 m²</strong>. The reference campus can spare <strong>300 m² at most</strong>.</p>
             <p class="note"><strong>Reference duty:</strong> a 20 MW shortfall for 2 hours, so 20 MW × 2 h = <strong>40 MWh</strong> of AC energy delivered at end of battery life. This is a team design assumption, chosen to sit between two real campus batteries: a 20 MW battery at Pure DC in Dublin and a 31 MW / 62 MWh battery at Aligned in Oregon.</p>
           </section>
 
@@ -145,7 +146,7 @@
               <li><span><strong>Surface hub.</strong> One small building holds the winch, the door controls, the safety controller and the venting. It is the only permanent surface footprint.</span></li>
               <li><span><strong>Central shaft.</strong> A shaft drops about 30 m to the branch level, below foundations and buried services.</span></li>
               <li><span><strong>Radial branches.</strong> Five branches, 350 m long, leave the shaft 72° apart. Each is lined with a steel casing of 1.4 m clear diameter that guides the cartridges and keeps out soil and water.</span></li>
-              <li><span><strong>Cartridges.</strong> Each wheeled steel cartridge holds six 48 V LFP modules (6.144 kWh each) in a 1-2-2-1 stack over a 0.75 m pitch. The tightest corner still clears the casing by 198 mm.</span></li>
+              <li><span><strong>Cartridges.</strong> Each wheeled steel cartridge holds six LFP battery modules in a 1-2-2-1 stack over a 0.75 m pitch. The tightest corner still clears the casing by 198 mm.</span></li>
               <li><span><strong>Door-ramp.</strong> A quarter-circle door closes off each branch. Rotated open, the same leaf becomes the curved ramp that carries cartridges from the branch floor into the shaft.</span></li>
               <li><span><strong>Isolated zones.</strong> Each branch has its own door, DC contactors, coolant circuit, gas sensing and vent line, so each is a separate electrical and fire zone.</span></li>
               <li><span><strong>Service.</strong> The winch draws a branch’s connected cartridge string onto the open ramp and up the shaft, and cartridges are uncoupled at the surface one at a time. Nobody enters the shaft or a branch.</span></li>
@@ -158,7 +159,7 @@
               <figcaption><span class="k">FIG. 1</span>Architecture: plan of one level (left) and elevation with an optional second level (right).</figcaption>
             </figure>
             <figure class="fig" style="margin-top:20px">
-              <button class="zoom" type="button" aria-label="Enlarge: cartridge cross-section"><img src="../images/geocell/cartridge-section.png" alt="Cross-section of a cartridge: six blue battery modules in a 1-2-2-1 stack inside a 1400 mm clear casing, with cart frame, rollers, coolant and power/data lines" width="808" height="841" loading="lazy" style="max-width:340px"></button>
+              <button class="zoom" type="button" aria-label="Enlarge: cartridge cross-section"><img src="../images/geocell/cartridge-section.png" alt="Cross-section of a cartridge: six blue battery modules in a 1-2-2-1 stack inside a 1400 mm clear casing, with cart frame, rollers, coolant and power/data lines" width="808" height="810" loading="lazy" style="max-width:340px"></button>
               <figcaption><span class="k">FIG. 2</span>Cartridge cross-section: six modules inside the 1.40 m clear casing.</figcaption>
             </figure>
           </div>
@@ -225,7 +226,7 @@
         <div class="calc-grid">
           <article class="calc">
             <h3>Energy with one branch out (N–1)</h3>
-            <p>Six modules per 0.75 m gives 49.2 kWh/m. After derating for end of life, depth of discharge and conversion losses, five <strong>300 m</strong> branches deliver 45.3 MWh, but only <strong>36.2 MWh</strong> with one branch isolated, which fails the 40 MWh duty. The minimum length is 331 m, so the baseline grew to <strong>5 × 350 m</strong>, giving 42.3 MWh with one out.</p>
+            <p>After derating for end of life, depth of discharge and conversion losses, five <strong>300 m</strong> branches deliver 45.3 MWh, but only <strong>36.2 MWh</strong> with one branch isolated, which fails the 40 MWh duty. The minimum length is 331 m, so the baseline grew to <strong>5 × 350 m</strong>, giving 42.3 MWh with one out.</p>
             <div class="calc-figs"><span><b>36.2</b> MWh at 300 m <i class="pf pf-fail">FAIL</i></span><span><b>42.3</b> MWh at 350 m <i class="pf pf-pass">PASS</i></span></div>
           </article>
           <article class="calc">
@@ -235,7 +236,7 @@
           </article>
           <article class="calc">
             <h3>Retrieval force</h3>
-            <p>A 350 m branch holds 2,800 modules, about 157 t. With rolling carts (µ = 0.05) the horizontal pull is <strong>77 kN</strong>. If the carts slide (µ = 0.30) it is <strong>461 kN</strong>. The joints are rated <strong>120 kN</strong>, 1.5× the rolling case, so rollers, a winch overload trip and a measured µ through the bend are essential.</p>
+            <p>A 350 m branch of modules weighs about 157 t. With rolling carts (µ = 0.05) the horizontal pull is <strong>77 kN</strong>. If the carts slide (µ = 0.30) it is <strong>461 kN</strong>. The joints are rated <strong>120 kN</strong>, 1.5× the rolling case, so rollers, a winch overload trip and a measured µ through the bend are essential.</p>
             <div class="calc-figs"><span><b>77</b> kN rolling</span><span><b>461</b> kN sliding</span><span><b>120</b> kN joint rating</span></div>
           </article>
           <article class="calc">
@@ -379,10 +380,6 @@
 
 <div class="linkage linkage-inline" aria-hidden="true"><span class="link-bar"></span><svg class="joint" style="--x:0%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg><svg class="joint rev" style="--x:34%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg><svg class="joint" style="--x:66%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg><svg class="joint rev" style="--x:100%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg></div>
       <nav class="project-pager" aria-label="More projects">
-        <a class="pager-link prev" href="scavenger-robot.html">
-          <small>← Previous project</small>
-          <span>Autonomous Gem-Sorting Robot</span>
-        </a>
         <a class="pager-link next" href="liftlabs.html">
           <small>Next project →</small>
           <span>Autonomous Solar-Powered Blimp – LiftLabs</span>
