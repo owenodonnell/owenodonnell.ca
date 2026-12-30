@@ -5,7 +5,7 @@ Drop photos here with these exact filenames and they will appear on the project 
 
 | Project                                 | Filename             |
 | --------------------------------------- | -------------------- |
-| GeoCell – Subsurface Battery Storage    | `geocell.jpg`        |
+| GeoCell – Below-Grade Battery Storage   | `geocell/system-visualization.jpg` (project images live in `geocell/`) |
 | LiftLabs Autonomous Solar-Powered Blimp | `liftlabs-blimp.jpg` |
 | Rock-Paper-Scissors Robotic Hands       | `rps/hand-cad-render.jpg` (project images live in `rps/`) |
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>GeoCell – Subsurface Battery Energy Storage | Owen O’Donnell</title>
-  <meta name="description" content="GeoCell: a renewable energy storage system that houses batteries in drilled U-shaped boreholes beneath wind and solar farms. Capstone project at Western University.">
+  <title>GeoCell – Below-Grade Battery Storage for Data Centres | Owen O’Donnell</title>
+  <meta name="description" content="GeoCell (MSE 4499 capstone): serviceable below-grade LFP battery storage for land-constrained data-centre campuses, with sealed cartridges in radial branches off one shaft, retrieved by a surface winch. I lead mechanical, thermal and the retrieval rig.">
   <link rel="canonical" href="https://owenodonnell.ca/projects/geocell.html">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a5f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23fff'%3EO%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,42 +77,307 @@
       <a class="back-link" href="../index.html#projects"><span class="arrow" aria-hidden="true">←</span> Back to projects</a>
 
       <header class="project-head">
-        <p class="eyebrow"><span class="part-no part-no-inline">ASSY-01</span><span class="badge">Capstone</span><span class="date">Sept 2026 – Present</span></p>
-        <h1>GeoCell – Subsurface Battery Energy Storage <span class="status-badge"><span class="status-led" aria-hidden="true"></span>In progress</span></h1>
-        <p class="lede">A renewable energy storage system that houses batteries in drilled U-shaped boreholes beneath wind and solar farms.</p>
+        <p class="eyebrow"><span class="part-no part-no-inline">ASSY-01</span><span class="badge">MSE 4499 Capstone · Team of 4</span><span class="date">Sept 2026 – Apr 2027</span></p>
+        <h1>GeoCell – Below-Grade Battery Storage for Data Centres <span class="status-badge"><span class="status-led" aria-hidden="true"></span>In progress</span></h1>
+        <p class="lede">Serviceable underground LFP battery storage for data-centre campuses that are short on both grid capacity and land. Sealed battery cartridges sit in radial branches off one central shaft, and a surface winch retrieves them without anyone going underground.</p>
+        <ul class="tags head-tags" aria-label="Skills and tools"><li>SolidWorks</li><li>Thermal analysis</li><li>Python</li><li>AHP / Monte Carlo</li><li>FMEA</li><li>ESP32</li><li>Battery systems</li></ul>
       </header>
 
-      <!-- Add a photo at images/geocell.jpg -->
-      <div class="project-media project-hero-media">
-        <img class="illus" src="../images/illustrations/geocell.svg" alt="Concept illustration: ground cutaway with a U-shaped borehole of battery cartridges beneath wind turbines and solar panels, with a gantry lifting one cartridge out">
-        <img class="photo" src="../images/geocell.jpg" alt="GeoCell subsurface battery energy storage project">
-        <span class="illus-label">Concept illustration</span>
+      <figure class="fig">
+        <div class="project-media project-hero-media has-photo">
+          <img class="photo" src="../images/geocell/system-visualization.jpg" alt="Isometric cutaway of the GeoCell system: data halls and a small surface hub sit on the campus surface, a central shaft drops to the branch level, and five cased radial branches full of blue battery cartridges spread out at 72 degrees. One branch has its door-ramp open and a string of cartridges is rising up the shaft." width="1600" height="900">
+          <span class="viz-label">Visualization based on Report 2 design</span>
+        </div>
+        <figcaption class="hero-cap">One surface hub, one ~30 m shaft and five radial branches of sealed LFP cartridges. One branch is shown being serviced, with its cartridge string coming up the shaft. Not to scale.</figcaption>
+      </figure>
+
+      <div class="stats" role="list" aria-label="Key numbers">
+        <div class="stat" role="listitem"><span class="stat-num">40<small>MWh</small></span><span class="stat-lbl">Reference duty: 20 MW for 2 h</span></div>
+        <div class="stat" role="listitem"><span class="stat-num">≤300<small>m²</small></span><span class="stat-lbl">Campus space for storage, vs ~566 m² for a surface yard</span></div>
+        <div class="stat" role="listitem"><span class="stat-num">5 × 350<small>m</small></span><span class="stat-lbl">Radial branches off one central shaft</span></div>
+        <div class="stat" role="listitem"><span class="stat-num">42.3<small>MWh</small></span><span class="stat-lbl">Still delivered with one branch out of service</span></div>
+        <div class="stat" role="listitem"><span class="stat-num">60<small>%</small></span><span class="stat-lbl">Ranked first in 20,000 Monte Carlo trials</span></div>
       </div>
 
       <div class="project-detail-grid">
-        <section class="project-detail-main">
-          <h2>What I’m working on</h2>
-          <ul>
-            <li>Developing a renewable energy storage system that houses batteries in drilled U-shaped boreholes beneath wind and solar farms.</li>
-            <li>Designing the battery storage system, including battery selection, cartridge design, well interface, structure, and thermal analysis.</li>
-            <li>Designing a mechatronic servicing system to extract and replace faulty batteries.</li>
-            <li>Developing an AI-based monitoring interface that tracks battery health and performance.</li>
-            <li>Evaluating existing oilfield equipment for drilling, casing, and battery extraction.</li>
-          </ul>
-        </section>
+        <div class="project-detail-main">
+          <section aria-labelledby="h-problem">
+            <h2 id="h-problem">The problem</h2>
+            <p>Data centres are one of the fastest-growing electricity loads anywhere. The IEA puts their global use at about <strong>415 TWh in 2024</strong> and projects roughly <strong>945 TWh by 2030</strong>. In Ireland they already account for <strong>22% of metered electricity</strong>, up from 5% in 2015.</p>
+            <p>Regulators are responding. In December 2025, Ireland’s Commission for Regulation of Utilities (CRU) ruled that new data centres with 10 MVA or more of import capacity must supply dispatchable generation or storage, on site or nearby, to match that capacity. Storage is now a condition of connecting, so the real question for a dense campus becomes <em>where to put it</em>.</p>
+            <p>That is the land problem. Meeting the reference duty with two-hour Megapack-class enclosures takes 13 units, about 189 m² of boxes. Once access aisles, fire separation and transformer pads are added (the report assumes a factor of 3), a surface yard needs about <strong>566 m²</strong>. The reference campus can spare <strong>300 m² at most</strong>.</p>
+            <p class="note"><strong>Reference duty:</strong> a 20 MW shortfall for 2 hours, so 20 MW × 2 h = <strong>40 MWh</strong> of AC energy delivered at end of battery life. This is a team design assumption, chosen to sit between two real campus batteries: a 20 MW battery at Pure DC in Dublin and a 31 MW / 62 MWh battery at Aligned in Oregon.</p>
+          </section>
+
+          <section aria-labelledby="h-role">
+            <h2 id="h-role">My role</h2>
+            <p>Under the team charter, each of the four of us leads one area. I lead <strong>mechanical, thermal and the retrieval rig</strong>. The other three areas are grid-side power conversion; the battery, BMS and umbilicals; and the software, dashboard and AI.</p>
+            <ul>
+              <li><strong>CAD:</strong> the 1:7 curved guide, the carts, the door-ramp and the swept envelope through the junction, which has to show the required clearances and scale ratios.</li>
+              <li><strong>Fabrication:</strong> building the guide and three linked carts.</li>
+              <li><strong>Manual pull test:</strong> pulling the carts through the bend with a load cell to measure the effective friction coefficient µ, which carries over to full scale.</li>
+              <li><strong>Integration:</strong> bringing the winch, the door actuator and the interlocks together on the rig.</li>
+            </ul>
+            <p>These tasks sit on the project’s critical path: CAD → fabrication → manual pull test → lab safety review → winch, door and interlocks → testing.</p>
+          </section>
+        </div>
         <aside class="project-facts">
           <h2>At a glance</h2>
           <dl>
-            <div><dt>Dates</dt><dd>Sept 2026 – Present</dd></div>
-            <div><dt>Type</dt><dd>Capstone</dd></div>
-            <div><dt>Discipline</dt><dd>Mechatronic &amp; AI Systems Design</dd></div>
-            <div><dt>Team</dt><dd>Team of 4</dd></div>
-            <div><dt>Where</dt><dd>Western University</dd></div>
+            <div><dt>Course</dt><dd>MSE 4499 Capstone Design Project, Western University</dd></div>
+            <div><dt>Team</dt><dd>4 students</dd></div>
+            <div><dt>Dates</dt><dd>Sept 2026 – Apr 2027</dd></div>
+            <div><dt>Status</dt><dd><span class="status-badge"><span class="status-led" aria-hidden="true"></span>In progress</span></dd></div>
+            <div><dt>My role</dt><dd>Lead for mechanical, thermal and the retrieval rig</dd></div>
+            <div><dt>Faculty advisor</dt><dd>Prof. Michaelson, P.Eng.</dd></div>
+            <div><dt>External sponsor</dt><dd>TerraFlowBrand</dd></div>
+            <div><dt>Tools</dt><dd>SolidWorks (CAD, Motion, Simulation), Python (NumPy, SciPy, Matplotlib), MATLAB/Simulink, ESP32, FDM 3D printing</dd></div>
           </dl>
         </aside>
       </div>
 
-      <div class="linkage linkage-inline" aria-hidden="true"><span class="link-bar"></span><svg class="joint" style="--x:0%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg><svg class="joint rev" style="--x:34%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg><svg class="joint" style="--x:66%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg><svg class="joint rev" style="--x:100%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg></div>
+      <!-- How it works -->
+      <section class="case" aria-labelledby="h-how">
+        <h2 class="section-title" id="h-how"><span class="sec-tag" aria-hidden="true"><svg class="sec-gear"><use href="#i-gear-s"/></svg>SEC. 01<span class="sec-unit">SYSTEM</span></span>How it works</h2>
+        <div class="case-split">
+          <div class="case-body">
+            <ol class="steps">
+              <li><span><strong>Surface hub.</strong> One small building holds the winch, the door controls, the safety controller and the venting. It is the only permanent surface footprint.</span></li>
+              <li><span><strong>Central shaft.</strong> A shaft drops about 30 m to the branch level, below foundations and buried services.</span></li>
+              <li><span><strong>Radial branches.</strong> Five branches, 350 m long, leave the shaft 72° apart. Each is lined with a steel casing of 1.4 m clear diameter that guides the cartridges and keeps out soil and water.</span></li>
+              <li><span><strong>Cartridges.</strong> Each wheeled steel cartridge holds six 48 V LFP modules (6.144 kWh each) in a 1-2-2-1 stack over a 0.75 m pitch. The tightest corner still clears the casing by 198 mm.</span></li>
+              <li><span><strong>Door-ramp.</strong> A quarter-circle door closes off each branch. Rotated open, the same leaf becomes the curved ramp that carries cartridges from the branch floor into the shaft.</span></li>
+              <li><span><strong>Isolated zones.</strong> Each branch has its own door, DC contactors, coolant circuit, gas sensing and vent line, so each is a separate electrical and fire zone.</span></li>
+              <li><span><strong>Service.</strong> The winch draws a branch’s connected cartridge string onto the open ramp and up the shaft, and cartridges are uncoupled at the surface one at a time. Nobody enters the shaft or a branch.</span></li>
+            </ol>
+            <p class="note" style="margin-top:20px"><strong>Expandable without land:</strong> energy grows with total branch length, so capacity can be added by lengthening branches or adding another level on the same shaft. Power is set by the power conversion system, so more cartridges add MWh, not MW.</p>
+          </div>
+          <div>
+            <figure class="fig">
+              <button class="zoom" type="button" aria-label="Enlarge: architecture plan and elevation"><img src="../images/geocell/architecture.png" alt="Plan view of five branches at 72 degrees around a central shaft, and an elevation showing the surface hub, shaft, Level A at about 30 m and an optional Level B" width="1600" height="598" loading="lazy"></button>
+              <figcaption><span class="k">FIG. 1</span>Architecture: plan of one level (left) and elevation with an optional second level (right).</figcaption>
+            </figure>
+            <figure class="fig" style="margin-top:20px">
+              <button class="zoom" type="button" aria-label="Enlarge: cartridge cross-section"><img src="../images/geocell/cartridge-section.png" alt="Cross-section of a cartridge: six blue battery modules in a 1-2-2-1 stack inside a 1400 mm clear casing, with cart frame, rollers, coolant and power/data lines" width="808" height="841" loading="lazy" style="max-width:340px"></button>
+              <figcaption><span class="k">FIG. 2</span>Cartridge cross-section: six modules inside the 1.40 m clear casing.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <figure class="fig" style="margin-top:24px;max-width:820px">
+          <button class="zoom" type="button" aria-label="Enlarge: door-ramp closed and open"><img src="../images/geocell/door-ramp.png" alt="Two schematics of the door-ramp: closed, a curved leaf seals the branch mouth; open, the same leaf forms a concave ramp from the branch floor to the far shaft wall" width="1600" height="734" loading="lazy"></button>
+          <figcaption><span class="k">FIG. 3</span>Door-ramp: closed, the leaf isolates the branch (left). Open, the same leaf is the retrieval ramp (right).</figcaption>
+        </figure>
+      </section>
+
+      <!-- Concept selection -->
+      <section class="case" aria-labelledby="h-concept">
+        <h2 class="section-title" id="h-concept"><span class="sec-tag" aria-hidden="true"><svg class="sec-gear"><use href="#i-gear-s"/></svg>SEC. 02<span class="sec-unit">SELECT</span></span>Concept selection</h2>
+        <div class="case-body">
+          <p>The concept has changed twice. It started as cartridges in repurposed oil and gas wells, moved to purpose-drilled U-shaped bores, and became one central shaft with radial branches at the November concept presentation, cutting the number of surface access points. To check nothing better had been skipped, we rebuilt the design space from scratch and compared it in three stages.</p>
+          <ol>
+            <li><strong>Generate.</strong> Functional decomposition and a morphological chart produced <strong>10 alternatives</strong>, from a conventional surface container yard to fully novel layouts.</li>
+            <li><strong>Screen.</strong> A go/no-go check against five mandatory constraints. Generators with UPS failed because they aren’t rechargeable storage. Legacy wells failed because 40 MWh would need about 15 km of 7-inch casing, in the wrong places. On a 300 m² campus, only three options passed: a cut-and-cover vault, a mined walk-in gallery, and GeoCell.</li>
+            <li><strong>Score.</strong> A weighted matrix over <strong>10 criteria</strong>, with weights from the Analytic Hierarchy Process (consistency ratio <strong>0.007</strong>, well under the 0.10 limit), and every rating tied to a measurable anchor.</li>
+          </ol>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table matrix">
+            <caption>Weighted decision matrix (ratings −2 to +2; score out of ±200). Highlighted columns passed the land screen.</caption>
+            <thead><tr><th scope="col">Criterion</th><th scope="col" class="num">Weight</th><th scope="col" class="num">A<br><small>Surface yard</small></th><th scope="col" class="num">B<br><small>BESS bldg</small></th><th scope="col" class="num hi">C<br><small>Vault</small></th><th scope="col" class="num hi">D<br><small>Gallery</small></th><th scope="col" class="num">E<br><small>Vert. wells</small></th><th scope="col" class="num hi win">F<br><small>GeoCell</small></th><th scope="col" class="num">G<br><small>U-bores</small></th><th scope="col" class="num">J<br><small>Off-site</small></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">K1 Surface footprint</th><td class="num">15.0</td><td class="num">−1</td><td class="num">0</td><td class="num hi">+1</td><td class="num hi">+2</td><td class="num">0</td><td class="num hi win">+2</td><td class="num">−2</td><td class="num">−1</td></tr>
+              <tr><th scope="row">K2 Separation</th><td class="num">14.0</td><td class="num">0</td><td class="num">−1</td><td class="num hi">+1</td><td class="num hi">+1</td><td class="num">+2</td><td class="num hi win">+2</td><td class="num">+1</td><td class="num">+1</td></tr>
+              <tr><th scope="row">K3 Installation maturity</th><td class="num">14.0</td><td class="num">+2</td><td class="num">+1</td><td class="num hi">+1</td><td class="num hi">0</td><td class="num">0</td><td class="num hi win">−2</td><td class="num">−1</td><td class="num">+2</td></tr>
+              <tr><th scope="row">K4 Fault-zone energy</th><td class="num">8.0</td><td class="num">+2</td><td class="num">−1</td><td class="num hi">−1</td><td class="num hi">−1</td><td class="num">0</td><td class="num hi win">0</td><td class="num">0</td><td class="num">+2</td></tr>
+              <tr><th scope="row">K5 Serviceability</th><td class="num">7.4</td><td class="num">+2</td><td class="num">+1</td><td class="num hi">+1</td><td class="num hi">0</td><td class="num">−1</td><td class="num hi win">−2</td><td class="num">−1</td><td class="num">+2</td></tr>
+              <tr><th scope="row">K6 Civil cost</th><td class="num">10.8</td><td class="num">+2</td><td class="num">+1</td><td class="num hi">+1</td><td class="num hi">−1</td><td class="num">−1</td><td class="num hi win">−2</td><td class="num">−1</td><td class="num">+1</td></tr>
+              <tr><th scope="row">K7 Expandability</th><td class="num">8.0</td><td class="num">−2</td><td class="num">−2</td><td class="num hi">−1</td><td class="num hi">+1</td><td class="num">0</td><td class="num hi win">+2</td><td class="num">0</td><td class="num">−2</td></tr>
+              <tr><th scope="row">K8 Construction disruption</th><td class="num">4.5</td><td class="num">0</td><td class="num">0</td><td class="num hi">−2</td><td class="num hi">+1</td><td class="num">+1</td><td class="num hi win">+1</td><td class="num">0</td><td class="num">+2</td></tr>
+              <tr><th scope="row">K9 Depth-related loads</th><td class="num">4.5</td><td class="num">+2</td><td class="num">+2</td><td class="num hi">+2</td><td class="num hi">+1</td><td class="num">−1</td><td class="num hi win">+2</td><td class="num">+2</td><td class="num">+2</td></tr>
+              <tr><th scope="row">K10 Worker exposure</th><td class="num">14.0</td><td class="num">+1</td><td class="num">0</td><td class="num hi">−1</td><td class="num hi">−2</td><td class="num">+2</td><td class="num hi win">+2</td><td class="num">+2</td><td class="num">+1</td></tr>
+              <tr class="score-row"><th scope="row">Score</th><td class="num"></td><td class="num">72.2</td><td class="num">3.2</td><td class="num hi">31.3</td><td class="num hi">14.2</td><td class="num">37.7</td><td class="num hi win"><strong>50.9</strong></td><td class="num">−11.4</td><td class="num">84.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="case-split">
+          <div class="case-body">
+            <h3 style="margin-top:0">What the numbers say</h3>
+            <ul>
+              <li>Of the three options that fit the campus, <strong>GeoCell scores 51</strong>, ahead of the vault (31) and the gallery (14). It wins on footprint, separation, expandability and worker exposure.</li>
+              <li>It loses heavily on installation maturity, serviceability and civil cost, which together cost it 64 points.</li>
+              <li><strong>Robustness:</strong> across 20,000 Monte Carlo trials that perturbed every weight and rating at once, GeoCell came first in <strong>60%</strong>, the vault in 32% and the gallery in 8%. The vault only takes over if, for example, the maturity weight rises from 14% to 19.2%.</li>
+            </ul>
+            <p class="note"><strong>Being honest about it:</strong> where land exists, a conventional surface yard (72) or a nearby off-site yard (84) beats everything, and GeoCell is not a substitute for them. GeoCell is the best of what remains when the land isn’t there. The selection holds for sites with less than about 380 m² to spare, and the vault is the designated fallback.</p>
+          </div>
+          <figure class="fig">
+            <button class="zoom" type="button" aria-label="Enlarge: Monte Carlo rank distribution"><img src="../images/geocell/monte-carlo.png" alt="Stacked bar chart of Monte Carlo rank shares: GeoCell first in 60 percent of trials, cut-and-cover vault 32 percent, mined gallery 8 percent" width="1600" height="654" loading="lazy"></button>
+            <figcaption><span class="k">FIG. 4</span>Rank share across 20,000 Monte Carlo trials for the three options that passed the screen.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Engineering analysis -->
+      <section class="case" aria-labelledby="h-eng">
+        <h2 class="section-title" id="h-eng"><span class="sec-tag" aria-hidden="true"><svg class="sec-gear"><use href="#i-gear-s"/></svg>SEC. 03<span class="sec-unit">CALC</span></span>Engineering analysis</h2>
+        <div class="case-body">
+          <p>A high score doesn’t prove a concept can work, so the leading design was checked by calculation before anything else. Each check changed the design.</p>
+        </div>
+        <div class="calc-grid">
+          <article class="calc">
+            <h3>Energy with one branch out (N–1)</h3>
+            <p>Six modules per 0.75 m gives 49.2 kWh/m. After derating for end of life, depth of discharge and conversion losses, five <strong>300 m</strong> branches deliver 45.3 MWh, but only <strong>36.2 MWh</strong> with one branch isolated, which fails the 40 MWh duty. The minimum length is 331 m, so the baseline grew to <strong>5 × 350 m</strong>, giving 42.3 MWh with one out.</p>
+            <div class="calc-figs"><span><b>36.2</b> MWh at 300 m <i class="pf pf-fail">FAIL</i></span><span><b>42.3</b> MWh at 350 m <i class="pf pf-pass">PASS</i></span></div>
+          </article>
+          <article class="calc">
+            <h3>Power with one block out</h3>
+            <p>Energy redundancy isn’t power redundancy. Six 3.45 MW conversion blocks give 20.7 MW, but only 17.25 MW with one out. <strong>Seven blocks</strong> keep the full 20 MW rating with any one out of service.</p>
+            <div class="calc-figs"><span><b>7 × 3.45</b> MW PCS</span></div>
+          </article>
+          <article class="calc">
+            <h3>Retrieval force</h3>
+            <p>A 350 m branch holds 2,800 modules, about 157 t. With rolling carts (µ = 0.05) the horizontal pull is <strong>77 kN</strong>. If the carts slide (µ = 0.30) it is <strong>461 kN</strong>. The joints are rated <strong>120 kN</strong>, 1.5× the rolling case, so rollers, a winch overload trip and a measured µ through the bend are essential.</p>
+            <div class="calc-figs"><span><b>77</b> kN rolling</span><span><b>461</b> kN sliding</span><span><b>120</b> kN joint rating</span></div>
+          </article>
+          <article class="calc">
+            <h3>Heat rejection</h3>
+            <p>An infinite line-source model of the rock over 10 years of daily cycling shows passive cooling keeps cells at or below 45 °C only if rock conductivity is at least <strong>1.58 W/m·K</strong>. Shale (1.05–1.45) falls short, reaching about 52.6 °C at k = 1.2, while sandstone (2.5–4.2) is fine. So the <strong>active coolant loop stays</strong> in the design, and every site needs a thermal response test.</p>
+            <div class="calc-figs"><span><b>k ≥ 1.58</b> W/m·K for passive</span></div>
+          </article>
+          <article class="calc">
+            <h3>How to build the branches</h3>
+            <p>A 1.4 m clear casing is about 1.5 m outside, beyond routine horizontal directional drilling. <strong>Microtunnelling</strong> handles this size routinely, and the central shaft can act as the jacking shaft for each radial drive. Recovering the boring machine from a dead-end drive is still an open risk.</p>
+            <div class="calc-figs"><span><b>Microtunnel</b> instead of HDD</span></div>
+          </article>
+        </div>
+        <div class="fig-row">
+          <figure class="fig">
+            <button class="zoom" type="button" aria-label="Enlarge: energy versus branch length"><img src="../images/geocell/energy-vs-length.png" alt="Line chart of deliverable end-of-life energy versus branch length for five branches, with all available and with one isolated; the one-isolated line crosses 40 MWh at 331 m and reaches 42.3 MWh at 350 m" width="1600" height="780" loading="lazy"></button>
+            <figcaption><span class="k">FIG. 5</span>Deliverable energy versus branch length, with all five branches and with one isolated.</figcaption>
+          </figure>
+          <figure class="fig">
+            <button class="zoom" type="button" aria-label="Enlarge: temperature versus rock conductivity"><img src="../images/geocell/temp-vs-conductivity.png" alt="Curve of estimated peak cell temperature versus rock thermal conductivity, crossing the 45 degree target at 1.58 W/m·K, with shale and sandstone ranges shaded" width="1600" height="762" loading="lazy"></button>
+            <figcaption><span class="k">FIG. 6</span>Peak cell temperature after 10 years versus rock conductivity, with passive cooling only.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Safety -->
+      <section class="case" aria-labelledby="h-safety">
+        <h2 class="section-title" id="h-safety"><span class="sec-tag" aria-hidden="true"><svg class="sec-gear"><use href="#i-gear-s"/></svg>SEC. 04<span class="sec-unit">SAFETY</span></span>Safety &amp; lessons from history</h2>
+        <div class="takeaways">
+          <div class="takeaway"><h3>McMicken, Arizona (2019)</h3><p>One failed cell set off thermal runaway in a 2 MW container. Vent gas built up inside the closed enclosure, and when firefighters opened the door about three hours later it ignited and injured several of them. <strong>So in GeoCell:</strong> every branch has a dedicated vent path, and no door is ever opened onto an unvented branch.</p></div>
+          <div class="takeaway"><h3>Moss Landing, California (2025)</h3><p>A fire in a 300 MW / 1,200 MWh battery hall inside a building burned for days and forced more than 1,000 residents to evacuate, after the suppression system reportedly failed. <strong>So in GeoCell:</strong> small fault zones, with each branch its own isolated electrical and fire zone, and no walk-in battery halls.</p></div>
+          <div class="takeaway"><h3>Protection without software</h3><p>Every protective trip has to work with the energy management system, dashboard and AI switched off. Hardwired protection is the last line of defence, and AI is advisory only: it can flag anomalies but can’t change limits, reset trips, or command contactors, the winch or the door.</p></div>
+        </div>
+        <div class="case-body">
+          <p>We don’t claim GeoCell is less likely to ignite than a surface yard. The safety case rests on <strong>separation</strong> (20 m or more of earth between the batteries and people) and <strong>isolation</strong> (one branch per fire zone), and both have to be proven by testing.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Preliminary FMEA (severity × occurrence × detection = RPN; team ratings before testing)</caption>
+            <thead><tr><th scope="col">Failure mode</th><th scope="col">Effect</th><th scope="col" class="num">S</th><th scope="col" class="num">O</th><th scope="col" class="num">D</th><th scope="col" class="num">RPN</th><th scope="col">Design action</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cable or umbilical abraded at the bend</th><td>Loss of power/data; short</td><td class="num">7</td><td class="num">5</td><td class="num">5</td><td class="num"><strong>175</strong></td><td>Cable carrier with minimum bend radius, abrasion sleeve, insulation monitoring</td></tr>
+              <tr><th scope="row">Joint or busbar connector loosens</th><td>Hot joint, arc, open circuit</td><td class="num">8</td><td class="num">5</td><td class="num">4</td><td class="num"><strong>160</strong></td><td>Torque-retained bolted joints, connector temperature sensing, contact-resistance checks</td></tr>
+              <tr><th scope="row">AI misses a developing fault</th><td>Late warning</td><td class="num">5</td><td class="num">5</td><td class="num">6</td><td class="num"><strong>150</strong></td><td>AI advisory only; independent threshold alarms remain</td></tr>
+              <tr><th scope="row">Cart jams at the door-ramp</th><td>Retrieval stops; possible overload</td><td class="num">7</td><td class="num">6</td><td class="num">3</td><td class="num"><strong>126</strong></td><td>Load-cell overload trip, swept-envelope CAD, bench tests T1 and T4</td></tr>
+              <tr><th scope="row">Off-gas builds up in a sealed branch</th><td>Deflagration on opening</td><td class="num">10</td><td class="num">3</td><td class="num">4</td><td class="num"><strong>120</strong></td><td>Gas sensing, dedicated vent path, never open onto an unvented branch</td></tr>
+              <tr><th scope="row">Groundwater ingress</th><td>Corrosion, shorts</td><td class="num">7</td><td class="num">3</td><td class="num">5</td><td class="num">105</td><td>Double seals, leak detection, hydrostatic test</td></tr>
+              <tr><th scope="row">Cell thermal runaway</th><td>Fire in one branch</td><td class="num">10</td><td class="num">2</td><td class="num">5</td><td class="num">100</td><td>BMS limits, branch isolation, UL 9540A-type testing before commercialization</td></tr>
+              <tr><th scope="row">Door fails to close or seal</th><td>Zone not isolated</td><td class="num">8</td><td class="num">4</td><td class="num">3</td><td class="num">96</td><td>Two position switches, fail-safe closing spring</td></tr>
+              <tr><th scope="row">Coolant loop leak</th><td>Loss of cooling; contamination</td><td class="num">6</td><td class="num">4</td><td class="num">4</td><td class="num">96</td><td>Flow and pressure monitoring, double-walled lines</td></tr>
+              <tr><th scope="row">Winch brake fails under load</th><td>Uncontrolled string motion</td><td class="num">9</td><td class="num">2</td><td class="num">4</td><td class="num">72</td><td>Independent holding brake</td></tr>
+              <tr><th scope="row">Bench: pinch at the winch</th><td>Operator injury</td><td class="num">8</td><td class="num">3</td><td class="num">3</td><td class="num">72</td><td>Guarding, E-stop within reach, supervised tests only</td></tr>
+              <tr><th scope="row">Shared shaft blocked or damaged</th><td>All branches lose service access</td><td class="num">8</td><td class="num">2</td><td class="num">4</td><td class="num">64</td><td>Shaft liner design, second-level access plan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Prototype -->
+      <section class="case" aria-labelledby="h-proto">
+        <h2 class="section-title" id="h-proto"><span class="sec-tag" aria-hidden="true"><svg class="sec-gear"><use href="#i-gear-s"/></svg>SEC. 05<span class="sec-unit">PROTO</span></span>Prototype: a 1:7 bench rig</h2>
+        <div class="case-split">
+          <div class="case-body">
+            <p>The novel risk is the junction: can a linked string of carts turn through a tight bend onto a door that doubles as a ramp? The bench rig reproduces that geometry at <strong>1:7 scale</strong>. A 200 mm guide stands in for the 1.4 m casing, with a 107 mm cart pitch and the same ramp-radius-to-diameter ratio, so the joint angles through the bend match full scale.</p>
+            <ul>
+              <li>Three linked carts on a curved guide, with an <strong>actuated door-ramp</strong></li>
+              <li>A self-locking <strong>worm-gear winch</strong> with a load cell and a separate holding brake</li>
+              <li>A <strong>hardwired E-stop</strong> that cuts drive power with the ESP32 and laptop disconnected</li>
+              <li>A <strong>12.8 V LFP pack</strong> with its own BMS, keeping everything at extra-low voltage</li>
+            </ul>
+            <p>Forces don’t scale directly, so the rig measures the pull ratio, which gives µ through the bend and from that the full-scale force. Electrical power and heat aren’t scaled: the rig proves the protection and interlock <em>logic</em>, and heat is handled by the thermal model.</p>
+            <p class="note"><strong>Built in stages:</strong> P-C (manual pull on a fixed guide) → P-B (powered winch, fixed guide and gate) → P-A (actuated door-ramp). Each stage still produces data if time runs out. P-A leads P-B by only 5 points of 200, so we switch to P-B if the door fails its test twice or goes over budget.</p>
+          </div>
+          <div>
+            <div class="stats stats-2">
+              <div class="stat"><span class="stat-num">$500</span><span class="stat-lbl">CAD cash cap: $455.36 planned + $44.64 risk reserve</span></div>
+              <div class="stat"><span class="stat-num">1:7</span><span class="stat-lbl">Geometric scale at the junction</span></div>
+              <div class="stat"><span class="stat-num">≥20</span><span class="stat-lbl">Consecutive retrievals with no jam (T1)</span></div>
+              <div class="stat"><span class="stat-num">±10<small>%</small></span><span class="stat-lbl">Target repeatability for µ through the bend</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Verification tests</caption>
+            <thead><tr><th scope="col">Test</th><th scope="col">Pass criterion</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">T1 Repeated retrieval</th><td>At least 20 consecutive pulls with no jam or intervention; µ repeatable within ±10%</td></tr>
+              <tr><th scope="row">T2 Door open/close</th><td>Both position switches correct at every transition over 20 cycles</td></tr>
+              <tr><th scope="row">T3 Door–winch interlock</th><td>Winch can’t start unless the door is fully open; every attempt is logged</td></tr>
+              <tr><th scope="row">T4 Jam and overload</th><td>Added drag trips the winch before the set force limit, and the brake holds</td></tr>
+              <tr><th scope="row">T5 E-stop, software off</th><td>E-stop removes drive power and the brake holds, with the ESP32 and laptop disconnected</td></tr>
+              <tr><th scope="row">T6 Simulated module fault</th><td>A temperature or voltage fault disconnects the load and alarms within 1 s</td></tr>
+              <tr><th scope="row">T7 Scaled two-hour discharge</th><td>Logged energy within 2% of a reference meter; pack stays within BMS limits</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Cost -->
+      <section class="case" aria-labelledby="h-cost">
+        <h2 class="section-title" id="h-cost"><span class="sec-tag" aria-hidden="true"><svg class="sec-gear"><use href="#i-gear-s"/></svg>SEC. 06<span class="sec-unit">COST</span></span>Cost honesty</h2>
+        <div class="cost-compare">
+          <div class="cost cost-geo"><span class="cost-k">GeoCell, 20 MW (Class 5 estimate)</span><span class="cost-v">US$27–82 M</span><span class="cost-s">base case about $50 M</span></div>
+          <div class="cost cost-yard"><span class="cost-k">Surface yard (13 enclosures)</span><span class="cost-v">~US$9 M</span><span class="cost-s">before engineering and grid connection</span></div>
+        </div>
+        <div class="case-body">
+          <p>The full-scale estimate is order-of-magnitude, built from unit costs, with 30–50% contingency for a first-of-a-kind system. Even with generous allowances for the surface yard’s extras, GeoCell costs several times more, a premium of roughly US$30–40 M at the base case. That premium is the price of storage that needs no yard.</p>
+          <p class="note"><strong>Where it makes sense:</strong> only where storage is mandatory (as under Ireland’s CRU rule) and no surface or nearby land can be had. It is not a cheaper replacement for a surface yard. Cartridges, doors and contingency make up about 43% of the base estimate, so they are the cost targets for detailed design, and a single-branch pilot would replace allowances with real quotes.</p>
+        </div>
+      </section>
+
+      <!-- Status -->
+      <section class="case" aria-labelledby="h-status">
+        <h2 class="section-title" id="h-status"><span class="sec-tag" aria-hidden="true"><svg class="sec-gear"><use href="#i-gear-s"/></svg>SEC. 07<span class="sec-unit">STATUS</span></span>Status &amp; next steps</h2>
+        <div class="case-body">
+          <p>The concept, analysis and selection are done and documented in Report 2. The work now moves into the bench rig, starting with the CAD, which I lead. The first evidence gates are answered on the bench this term: does the cart string pass the junction, does the door isolate and form the ramp, and does protection work with all software off? If any of them fails, the fallback is applied and reported.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Roadmap</caption>
+            <thead><tr><th scope="col">Milestone</th><th scope="col">Date</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Report 1: requirements and research</th><td>Oct 2026</td><td><span class="st st-done"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.8 9.5 3.6"/></svg>Complete</span></td></tr>
+              <tr><th scope="row">Concept presentation (architecture selected)</th><td>Nov 2026</td><td><span class="st st-done"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.8 9.5 3.6"/></svg>Complete</span></td></tr>
+              <tr><th scope="row">Report 2: concepts, tools and selection</th><td>Dec 2026</td><td><span class="st st-done"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.8 9.5 3.6"/></svg>Complete</span></td></tr>
+              <tr class="row-now"><th scope="row">CAD: guide, carts, door-ramp, swept envelope</th><td>Jan 2027</td><td><span class="st st-now"><span class="status-led" aria-hidden="true"></span>Current step</span></td></tr>
+              <tr><th scope="row">Fabricate guide and carts; manual pull test</th><td>Feb 2027</td><td><span class="st st-up"><span class="st-dot" aria-hidden="true"></span>Upcoming</span></td></tr>
+              <tr><th scope="row">Winch, door actuator and interlocks</th><td>Mar 2027</td><td><span class="st st-up"><span class="st-dot" aria-hidden="true"></span>Upcoming</span></td></tr>
+              <tr><th scope="row">Verification tests T1–T7</th><td>Mar 2027</td><td><span class="st st-up"><span class="st-dot" aria-hidden="true"></span>Upcoming</span></td></tr>
+              <tr><th scope="row">Report 4 and design showcase</th><td>Apr 2027</td><td><span class="st st-up"><span class="st-dot" aria-hidden="true"></span>Upcoming</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="fig">
+          <button class="zoom" type="button" aria-label="Enlarge: project schedule"><img src="../images/geocell/schedule.png" alt="Gantt chart of the project from October 2026 to April 2027, with completed reports in grey, the critical path in red, parallel tasks in blue and a float reserve before the final report" width="1600" height="725" loading="lazy"></button>
+          <figcaption><span class="k">FIG. 7</span>Project schedule from Report 2. Red bars are the critical path through CAD, fabrication, the pull test, the winch, door and interlocks, and testing.</figcaption>
+        </figure>
+      </section>
+
+
+<div class="linkage linkage-inline" aria-hidden="true"><span class="link-bar"></span><svg class="joint" style="--x:0%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg><svg class="joint rev" style="--x:34%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg><svg class="joint" style="--x:66%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg><svg class="joint rev" style="--x:100%" viewBox="-14 -14 28 28"><circle class="j-ring" r="11"/><g class="j-rot"><circle r="4.6"/><path d="M0 -11V-7M0 7V11M-11 0H-7M7 0H11"/></g><circle class="j-pin" r="1.6"/></svg></div>
       <nav class="project-pager" aria-label="More projects">
         <a class="pager-link prev" href="scavenger-robot.html">
           <small>← Previous project</small>
